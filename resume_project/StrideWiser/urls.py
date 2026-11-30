@@ -20,9 +20,10 @@ from register import views as v
 
 urlpatterns = [
     #main prefix of URLs are defined here
+    path("", include("home.urls")),
     path('admin/', admin.site.urls),
     path('register/', v.register, name = "register"),
-    path("", include("dashboard.urls")),
+    path("dashboard/", include("dashboard.urls")),
     #can access already django designed login with 'django.contrib.auth'
     #attempting to render views called login.html, logout.html 
     # (even if they don't exist)

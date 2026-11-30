@@ -1,4 +1,6 @@
 from django.db import models
+#how to show specific models depending on which user is logged in
+#from django.contrib.auth.models import Users
 
 # Create your models here.
 #example model creation:
