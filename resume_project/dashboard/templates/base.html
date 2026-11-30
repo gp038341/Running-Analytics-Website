@@ -52,10 +52,28 @@
             <a class="site-brand" href="{% url 'index' %}">StrideWiser</a>
             <a href="{% url 'index' %}">Dashboard</a>
             <a href="{% url 'register' %}">Sign Up</a>
+            <a href="{% url 'login' %}">Log In</a>
         </nav>
     </header>
     <main class="container">
-        {% block content %}{% endblock %}
+        <!-- so currently logged in users can logged out -->
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+        {% endif %}
+
+        <!-- To tell if user is logged in or not
+        only show content if user is logged in
+        put this around the content
+        {% if user.is_authenticated %}
+        {% else %}
+            <p>Login <a href = "/login">Here</a></p>
+        {% endif %} -->
+       
+            {% block content %}
+            {% endblock %}
     </main>
 </body>
 </html>

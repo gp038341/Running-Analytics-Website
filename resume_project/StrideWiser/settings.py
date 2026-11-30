@@ -133,3 +133,8 @@ MAILERS = {
 
 #django template form pack for css and html styling
 CRISPY_TEMPLATE_PACK="bootstrap4"
+
+#login will automatically try to go to accounts/profile
+#need to redirect
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
