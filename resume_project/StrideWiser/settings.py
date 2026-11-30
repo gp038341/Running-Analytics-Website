@@ -37,6 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "crispy_forms",
+    "crispy_bootstrap4",
+    "dashboard",
+    "register"
+
 ]
 
 MIDDLEWARE = [
@@ -125,3 +130,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+#django template form pack for css and html styling
+CRISPY_TEMPLATE_PACK="bootstrap4"

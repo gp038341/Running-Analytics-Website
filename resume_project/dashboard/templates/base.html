@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}StrideWiser{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f5f7f6;
+            color: #192723;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+
+        .container {
+            max-width: 72rem;
+            margin-inline: auto;
+            padding-inline: 1rem;
+        }
+
+        .site-header {
+            background: #133d34;
+            color: white;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1.5rem;
+            padding-block: 1rem;
+        }
+
+        .site-nav a {
+            color: inherit;
+        }
+
+        .site-brand {
+            margin-inline-end: auto;
+            font-weight: 700;
+        }
+
+        main {
+            padding-block: 2rem;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="site-brand" href="{% url 'index' %}">StrideWiser</a>
+            <a href="{% url 'index' %}">Dashboard</a>
+            <a href="{% url 'register' %}">Sign Up</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
