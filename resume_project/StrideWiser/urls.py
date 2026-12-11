@@ -25,6 +25,7 @@ urlpatterns = [
     path('register/', v.register, name = "register"),
     path("dashboard/", include("dashboard.urls")),
     path("upload/", include("upload.urls")),
+    path("activities/", include("activities.urls")),
     #can access already django designed login with 'django.contrib.auth'
     #attempting to render views called login.html, logout.html 
     # (even if they don't exist)

@@ -2,7 +2,6 @@ import csv
 from datetime import datetime
 from io import StringIO
 
-from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.shortcuts import render
@@ -28,8 +27,10 @@ OPTIONAL_COLUMNS = {
 }
 
 
-@login_required(login_url="login")
 def index(request):
+    if not request.user.is_authenticated:
+        return render(request, "upload.html")
+
     context = {}
 
     if request.method == "POST":

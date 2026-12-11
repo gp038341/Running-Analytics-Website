@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     "dashboard",
     "register",
     "upload",
-
+    "activities",
 ]
 
 MIDDLEWARE = [

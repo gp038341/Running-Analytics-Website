@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Activities | StrideWiser{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        <h1>Welcome to the activities page</h1>
+        {% for activity in activities %}
+            <p>
+                <a href="{% url 'activity_detail' activity.pk %}">{{ activity.activity_name }}</a>
+                · {{ activity.activity_date|date:"M j, Y" }}
+                · {{ activity.activity_type }}
+            </p>
+        {% empty %}
+            <p>You haven’t uploaded any activities yet.</p>
+        {% endfor %}
+    {% else %}
+        <h1>You need to be logged in to access the activities page. Please log in here:</h1>
+        <a href="{% url 'register' %}">Sign Up</a>
+        <a href="{% url 'login' %}">Log In</a>
+    {% endif %}
+{% endblock %}
