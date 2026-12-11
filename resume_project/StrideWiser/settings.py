@@ -137,5 +137,5 @@ CRISPY_TEMPLATE_PACK="bootstrap4"
 
 #login will automatically try to go to accounts/profile
 #need to redirect
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "/dashboard"
 LOGOUT_REDIRECT_URL = "/"
