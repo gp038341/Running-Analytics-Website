@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Upload | StrideWiser{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        <h1>Upload activity data</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="csv-file">Activity CSV</label>
+            <input id="csv-file" name="csv_file" type="file" accept=".csv" required>
+            <button type="submit">Upload</button>
+        </form>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+        {% if result %}
+            <p role="status">{{ result }}</p>
+        {% endif %}
+    {% else %}
+        <h1>You need to be logged in to access the dashboard. Please log in here:</h1>
+        <a href="{% url 'register' %}">Sign Up</a>
+        <a href="{% url 'login' %}">Log In</a>
+    {% endif %}
+{% endblock %}
