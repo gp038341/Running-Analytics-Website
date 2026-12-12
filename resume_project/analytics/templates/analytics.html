@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Training Analytics | StrideWiser{% endblock %}
+
+{% load crispy_forms_tags static %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        <h1>Training Analytics</h1>
+        {% if chart_weeks %}
+            <h2>Weekly distance</h2>
+            <canvas id="weekly-distance"></canvas>
+
+            <h2>Weekly average running heart rate</h2>
+            <canvas id="weekly-heart-rate"></canvas>
+
+            <h2>Weekly average pace</h2>
+            <canvas id="weekly-pace"></canvas>
+
+            {{ chart_weeks|json_script:"chart-weeks" }}
+            <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+            <script defer src="{% static 'analytics/weekly-charts.js' %}"></script>
+        {% endif %}
+        <p>Total distance run: {{ total_distance_miles|floatformat:2 }} miles</p>
+        <p>Average heart rate running: {{ avg_hr_running|floatformat:2 }}bpm</p>
+        <p>Average heart rate for all activities: {{ avg_hr_all|floatformat:2 }}bpm</p>
+        <p>Max heart rate: {{ max_hr|floatformat:2}}bpm</p>
+        <h2>Weekly running summaries</h2>
+        <ul>
+            {% for summary in weekly_summaries %}
+                <li>
+                    Week of {{ summary.week|date:"M j, Y" }} —
+                    {{ summary.total_distance|floatformat:2 }} miles across
+                    {{ summary.run_count }} run{{ summary.run_count|pluralize }}
+                    {{ summary.avg_hr_running|floatformat:2 }} average heart rate
+                    {% if summary.pace %}
+                        · Average moving pace: {{ summary.pace }} min/mi
+                    {% else %}
+                        · Average moving pace: No data
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>No runs have been uploaded yet.</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <h1>You need to be logged in to access the activities page. Please log in here:</h1>
+        <a href="{% url 'register' %}">Sign Up</a>
+        <a href="{% url 'login' %}">Log In</a>
+    {% endif %}
+{% endblock %}

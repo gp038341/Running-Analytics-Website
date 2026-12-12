@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "register",
     "upload",
     "activities",
+    "analytics",
 ]
 
 MIDDLEWARE = [

@@ -2,12 +2,14 @@ import csv
 from datetime import datetime
 from io import StringIO
 
+#django's data validation system
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.shortcuts import render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
+#importing created data model
 from .models import Data
 
 REQUIRED_COLUMNS = {

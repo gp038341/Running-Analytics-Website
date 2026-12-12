@@ -9,9 +9,12 @@
         <h1>Welcome to the activities page</h1>
         {% for activity in activities %}
             <p>
-                <a href="{% url 'activity_detail' activity.pk %}">{{ activity.activity_name }}</a>
-                · {{ activity.activity_date|date:"M j, Y" }}
+                <strong>{{ activity.activity_name }}</strong>
+                · {{ activity.activity_date|date:"M j, Y, g:i A T" }}
                 · {{ activity.activity_type }}
+                · Distance: {{ activity.distance }}
+                · Moving time: {{ activity.moving_time }} s
+                · Elapsed time: {{ activity.elapsed_time }} s
             </p>
         {% empty %}
             <p>You haven’t uploaded any activities yet.</p>

@@ -1,62 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Dashboard | StrideWiser{% endblock %}
 
-{% block extra_head %}
-    <style>
-        .dashboard-layout {
-            display: grid;
-            grid-template-columns: 12rem minmax(0, 1fr);
-            gap: 1.5rem;
-        }
-
-        .sidenav {
-            align-self: start;
-            background: #133d34;
-            color: white;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-        }
-
-        .sidenav a,
-        .sidenav span {
-            display: block;
-            padding: 0.5rem 0.75rem;
-        }
-
-        .sidenav a {
-            color: inherit;
-        }
-
-        .sidenav [aria-disabled="true"] {
-            color: #b8ccc5;
-        }
-
-        .dashboard-content h1 {
-            margin-block-start: 0;
-        }
-
-        @media (max-width: 40rem) {
-            .dashboard-layout {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-    </style>
-{% endblock %}
-            
 {% block content %}
     {% if user.is_authenticated %}
-        <div class="dashboard-layout">
-            <nav class="sidenav" aria-label="Dashboard navigation">
-                <a href="{% url 'index' %}" aria-current="page">Overview</a>
-                <a href="{% url 'activities' %}" aria-current="page">Activities</a>
-                <span role="link" aria-disabled="true">Training Analytics</span>
-                <span role="link" aria-disabled="true">Health Trends</span>
-                <a href="{% url 'upload' %}" aria-current="page">Upload Data</a>
-            </nav>
-            <section class="dashboard-content" aria-labelledby="overview-heading">
-                <h1 id="overview-heading">Overview</h1>
-            </section>
-        </div>
+        <h1>Overview</h1>
     {% else %}
         <h1>You need to be logged in to access the dashboard. Please log in here:</h1>
         <a href="{% url 'register' %}">Sign Up</a>

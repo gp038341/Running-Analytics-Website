@@ -40,8 +40,50 @@
             font-weight: 700;
         }
 
-        main {
+        .site-body {
             padding-block: 2rem;
+        }
+
+        .site-body.with-sidebar {
+            display: grid;
+            grid-template-columns: 12rem minmax(0, 1fr);
+            gap: 1.5rem;
+        }
+
+        .sidenav {
+            align-self: start;
+            background: #133d34;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .sidenav a,
+        .sidenav span {
+            display: block;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .sidenav a {
+            color: inherit;
+        }
+
+        .sidenav [aria-current="page"] {
+            font-weight: 700;
+        }
+
+        .sidenav [aria-disabled="true"] {
+            color: #b8ccc5;
+        }
+
+        main > :first-child {
+            margin-block-start: 0;
+        }
+
+        @media (max-width: 40rem) {
+            .site-body.with-sidebar {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
     </style>
     {% block extra_head %}{% endblock %}
@@ -62,8 +104,21 @@
             {% endif %}
         </nav>
     </header>
-    <main class="container">
-        {% block content %}{% endblock %}
-    </main>
+    <div class="container site-body{% if user.is_authenticated %} with-sidebar{% endif %}">
+        {% if user.is_authenticated %}
+            {% with current_page=request.resolver_match.url_name %}
+                <nav class="sidenav" aria-label="Dashboard navigation">
+                    <a href="{% url 'index' %}"{% if current_page == 'index' %} aria-current="page"{% endif %}>Overview</a>
+                    <a href="{% url 'activities' %}"{% if current_page == 'activities' %} aria-current="page"{% endif %}>Activities</a>
+                    <a href="{% url 'analytics' %}"{% if current_page == 'analytics' %} aria-current="page"{% endif %}>Training Analytics</a>
+                    <span role="link" aria-disabled="true">Health Trends</span>
+                    <a href="{% url 'upload' %}"{% if current_page == 'upload' %} aria-current="page"{% endif %}>Upload Data</a>
+                </nav>
+            {% endwith %}
+        {% endif %}
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </body>
 </html>
