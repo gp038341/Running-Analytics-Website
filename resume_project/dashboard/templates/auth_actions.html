@@ -1,0 +1,11 @@
+<div class="auth-actions">
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <a class="auth-button auth-button-secondary" href="{% url 'register' %}">Sign Up</a>
+        <a class="auth-button" href="{% url 'login' %}">Log In</a>
+    {% endif %}
+</div>

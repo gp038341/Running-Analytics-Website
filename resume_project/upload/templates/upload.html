@@ -22,7 +22,6 @@
         {% endif %}
     {% else %}
         <h1>You need to be logged in to access the upload page. Please log in here:</h1>
-        <a href="{% url 'register' %}">Sign Up</a>
-        <a href="{% url 'login' %}">Log In</a>
+        {% include "auth_actions.html" %}
     {% endif %}
 {% endblock %}

@@ -5,11 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}StrideWiser{% endblock %}</title>
     <style>
+        :root {
+            --ink: #172d27;
+            --muted: #485f56;
+            --page: #eef4f1;
+            --surface: #ffffff;
+            --line: #cddbd4;
+            --forest: #133d34;
+            --accent: #29654f;
+            --mint: #e2f2e8;
+            --radius: 0.875rem;
+            --shadow: 0 4px 16px rgb(19 61 52 / 0.07);
+        }
+
         body {
             margin: 0;
-            background: #f5f7f6;
-            color: #192723;
-            font: 1rem/1.5 system-ui, sans-serif;
+            background: var(--page);
+            color: var(--ink);
+            font: 1rem/1.6 system-ui, sans-serif;
         }
 
         .container {
@@ -19,7 +32,7 @@
         }
 
         .site-header {
-            background: #133d34;
+            background: var(--forest);
             color: white;
         }
 
@@ -33,10 +46,16 @@
 
         .site-nav a {
             color: inherit;
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
         }
 
         .site-brand {
             margin-inline-end: auto;
+            font-size: 1.25rem;
             font-weight: 700;
         }
 
@@ -46,26 +65,35 @@
 
         .site-body.with-sidebar {
             display: grid;
-            grid-template-columns: 12rem minmax(0, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: 13rem minmax(0, 1fr);
+            gap: clamp(1rem, 3vw, 2rem);
         }
 
         .sidenav {
             align-self: start;
-            background: #133d34;
-            color: white;
+            background: var(--surface);
+            color: var(--forest);
             padding: 0.5rem;
-            border-radius: 0.5rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
         }
 
         .sidenav a,
         .sidenav span {
             display: block;
             padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
         }
 
         .sidenav a {
             color: inherit;
+            text-decoration: none;
+        }
+
+        .sidenav a:hover,
+        .sidenav [aria-current="page"] {
+            background: var(--mint);
         }
 
         .sidenav [aria-current="page"] {
@@ -73,14 +101,193 @@
         }
 
         .sidenav [aria-disabled="true"] {
-            color: #b8ccc5;
+            color: var(--muted);
+        }
+
+        main {
+            min-inline-size: 0;
+            text-align: center;
         }
 
         main > :first-child {
             margin-block-start: 0;
         }
 
+        h1,
+        h2 {
+            color: var(--forest);
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+
+        h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            margin-block-end: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+            margin-block: 1.75rem 0.75rem;
+        }
+
+        main a {
+            color: var(--accent);
+            font-weight: 600;
+            text-underline-offset: 0.2em;
+        }
+
+        main > p,
+        main > ul > li,
+        main > form {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        main > p,
+        main > ul > li {
+            margin-block: 0 0.625rem;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        main > p strong {
+            display: block;
+            color: var(--forest);
+            font-size: 1.1rem;
+            margin-block-end: 0.25rem;
+        }
+
+        main > ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        main > canvas {
+            display: block;
+            max-inline-size: 100%;
+            margin-block-end: 1.5rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        main > form {
+            box-sizing: border-box;
+            max-inline-size: 36rem;
+            margin-block-end: 1rem;
+            margin-inline: auto;
+        }
+
+        main label {
+            display: block;
+            margin-block-end: 0.35rem;
+            font-weight: 600;
+        }
+
+        main input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+        main select,
+        main textarea {
+            box-sizing: border-box;
+            inline-size: 100%;
+            margin-block-end: 0.75rem;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--line);
+            border-radius: 0.5rem;
+            background: var(--surface);
+            color: inherit;
+            font: inherit;
+        }
+
+        main input::file-selector-button {
+            margin-inline-end: 0.75rem;
+            padding: 0.35rem 0.6rem;
+            border: 0;
+            border-radius: 0.375rem;
+            background: var(--mint);
+            color: var(--forest);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .auth-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        button,
+        .auth-actions .auth-button {
+            padding: 0.55rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.5rem;
+            background: var(--forest);
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-actions .auth-button {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .auth-actions .auth-button:hover {
+            background: var(--accent);
+        }
+
+        .auth-actions .auth-button-secondary {
+            background: var(--surface);
+            border-color: var(--accent);
+            color: var(--forest);
+        }
+
+        .auth-actions .auth-button-secondary:hover {
+            background: var(--mint);
+        }
+
+        .site-nav .auth-actions > form > button,
+        .site-nav .auth-actions .auth-button {
+            border-color: #87aa9d;
+        }
+
+        :focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        button:focus-visible,
+        .auth-actions .auth-button:focus-visible {
+            outline-color: var(--accent);
+        }
+
+        .site-nav button:focus-visible,
+        .site-nav .auth-actions .auth-button:focus-visible {
+            outline-color: white;
+        }
+
+        main > [role="alert"] {
+            border-color: #d9a5a0;
+            color: #862d25;
+        }
+
+        main > [role="status"] {
+            background: var(--mint);
+            color: var(--forest);
+        }
+
         @media (max-width: 40rem) {
+            .site-body {
+                padding-block: 1rem;
+            }
+
             .site-body.with-sidebar {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -93,15 +300,7 @@
         <nav class="container site-nav" aria-label="Main navigation">
             <a class="site-brand" href="{% url 'home' %}">StrideWiser</a>
             <a href="{% url 'index' %}">Dashboard</a>
-            {% if user.is_authenticated %}
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Log out</button>
-                </form>
-            {% else %}
-                <a href="{% url 'register' %}">Sign Up</a>
-                <a href="{% url 'login' %}">Log In</a>
-            {% endif %}
+            {% include "auth_actions.html" %}
         </nav>
     </header>
     <div class="container site-body{% if user.is_authenticated %} with-sidebar{% endif %}">
